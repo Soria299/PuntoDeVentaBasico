@@ -1,0 +1,53 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jesor\\Downloads\\Backend_PuntoVenta\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{25F2A985-5924-9C45-478F-270D2C3FD586}|Backend_PuntoVenta\\Backend_PuntoVenta.csproj|c:\\users\\jesor\\downloads\\backend_puntoventa\\backend_puntoventa\\infraestructure\\repositories\\clienterepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25F2A985-5924-9C45-478F-270D2C3FD586}|Backend_PuntoVenta\\Backend_PuntoVenta.csproj|solutionrelative:backend_puntoventa\\infraestructure\\repositories\\clienterepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25F2A985-5924-9C45-478F-270D2C3FD586}|Backend_PuntoVenta\\Backend_PuntoVenta.csproj|c:\\users\\jesor\\downloads\\backend_puntoventa\\backend_puntoventa\\controllers\\clientescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25F2A985-5924-9C45-478F-270D2C3FD586}|Backend_PuntoVenta\\Backend_PuntoVenta.csproj|solutionrelative:backend_puntoventa\\controllers\\clientescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ClienteRepository.cs",
+              "DocumentMoniker": "C:\\Users\\jesor\\Downloads\\Backend_PuntoVenta\\Backend_PuntoVenta\\Infraestructure\\Repositories\\ClienteRepository.cs",
+              "RelativeDocumentMoniker": "Backend_PuntoVenta\\Infraestructure\\Repositories\\ClienteRepository.cs",
+              "ToolTip": "C:\\Users\\jesor\\Downloads\\Backend_PuntoVenta\\Backend_PuntoVenta\\Infraestructure\\Repositories\\ClienteRepository.cs",
+              "RelativeToolTip": "Backend_PuntoVenta\\Infraestructure\\Repositories\\ClienteRepository.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAIwFcAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T04:49:57.943Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ClientesController.cs",
+              "DocumentMoniker": "C:\\Users\\jesor\\Downloads\\Backend_PuntoVenta\\Backend_PuntoVenta\\Controllers\\ClientesController.cs",
+              "RelativeDocumentMoniker": "Backend_PuntoVenta\\Controllers\\ClientesController.cs",
+              "ToolTip": "C:\\Users\\jesor\\Downloads\\Backend_PuntoVenta\\Backend_PuntoVenta\\Controllers\\ClientesController.cs",
+              "RelativeToolTip": "Backend_PuntoVenta\\Controllers\\ClientesController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAowC4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-06T04:46:25.684Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

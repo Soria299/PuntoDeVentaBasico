@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- ========================= -->
+<!-- HEAD -->
+<!-- ========================= -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto de Venta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f0f4f9;
+            --surface: #ffffff;
+            --surface2: #f7f9fc;
+            --border: #d1dce8;
+            --accent: #1e6fd9;
+            --accent-lt: #e8f0fb;
+            --accent-dk: #1554a8;
+            --navy: #0f2d5c;
+            --text: #0f2540;
+            --muted: #5d7a9a;
+            --green: #16a34a;
+            --green-lt: #dcfce7;
+            --radius: 12px;
+            --radius-sm: 7px;
+            --shadow: 0 2px 14px rgba(30, 80, 180, .08);
+            --shadow-md: 0 4px 24px rgba(30, 80, 180, .13);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ═══════════════════════════════════
+           TOP BAR
+        ═══════════════════════════════════ */
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 32px;
+            background: var(--navy);
+            box-shadow: 0 2px 16px rgba(15, 45, 92, .25);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #1e6fd9);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            box-shadow: 0 3px 10px rgba(59, 130, 246, .35);
+        }
+
+        .topbar h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -.2px;
+        }
+
+        .topbar-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-historial {
+            padding: 7px 14px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, .08);
+            color: #c8daf0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all .18s;
+        }
+
+        .btn-historial:hover {
+            background: rgba(255, 255, 255, .15);
+            color: #fff;
+        }
+
+        .topbar-date {
+            font-size: 12px;
+            color: #93b4d4;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, .08);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, .12);
+        }
+
+        /* ═══════════════════════════════════
+           LAYOUT 
+        ═══════════════════════════════════ */
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            padding: 28px 32px;
+            max-width: 1340px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .topbar {
+                padding: 14px 16px;
+            }
+        }
+
+        /* ═══════════════════════════════════
+           PANEL
+        ═══════════════════════════════════ */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeUp .35s ease both;
+        }
+
+        .panel:nth-child(2) {
+            animation-delay: .09s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: var(--surface2);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .panel-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .icon-prod {
+            background: rgba(30, 111, 217, .12);
+        }
+
+        .icon-fact {
+            background: rgba(15, 45, 92, .10);
+        }
+
+        .panel-header h2 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .panel-body {
+            padding: 18px 20px;
+        }
+
+        /* ═══════════════════════════════════
+           INPUTS & BUTTONS
+        ═══════════════════════════════════ */
+        .search-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .search-wrap {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-wrap::before {
+            content: '🔍';
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 9px 12px 9px 34px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input[type="number"] {
+            padding-left: 12px;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(30, 111, 217, .12);
+        }
+
+        input::placeholder {
+            color: var(--muted);
+        }
+
+        .btn {
+            padding: 9px 15px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all .17s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e6fd9, #1554a8);
+            color: #fff;
+            box-shadow: 0 3px 8px rgba(30, 111, 217, .28);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(30, 111, 217, .38);
+        }
+
+        .btn-ghost {
+            background: var(--surface2);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--accent-lt);
+            border-color: #b6cef0;
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #fff;
+            box-shadow: 0 3px 8px rgba(22, 163, 74, .25);
+        }
+
+        .btn-green:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(22, 163, 74, .35);
+        }
+
+        .btn-sm {
+            padding: 5px 11px;
+            font-size: 11.5px;
+        }
+
+        /* ═══════════════════════════════════
+           PRODUCTS TABLE
+        ═══════════════════════════════════ */
+        .table-wrap {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        #tablaProductos {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        #tablaProductos thead th {
+            background: var(--navy);
+            color: #c8daf0;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            padding: 10px 13px;
+            text-align: left;
+        }
+
+        #tablaProductos tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background .14s;
+        }
+
+        #tablaProductos tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        #tablaProductos tbody tr:hover {
+            background: var(--accent-lt);
+        }
+
+        #tablaProductos tbody td {
+            padding: 9px 13px;
+        }
+
+        #tablaProductos tbody td button {
+            padding: 5px 11px;
+            font-size: 11.5px;
+            font-weight: 600;
+            background: var(--accent-lt);
+            color: var(--accent-dk);
+            border: 1px solid rgba(30, 111, 217, .25);
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            transition: all .15s;
+        }
+
+        #tablaProductos tbody td button:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        #tablaClientes {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        #tablaClientes thead th {
+            background: var(--navy);
+            color: #c8daf0;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            padding: 10px 13px;
+            text-align: left;
+        }
+
+        #tablaClientes tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background .14s;
+        }
+
+        #tablaClientes tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        #tablaClientes tbody tr:hover {
+            background: var(--accent-lt);
+        }
+
+        #tablaClientes tbody td {
+            padding: 9px 13px;
+        }
+
+        /* ═══════════════════════════════════
+   BOTONES TABLA CLIENTES
+═══════════════════════════════════ */
+        #tablaClientes tbody td button.btn-orange {
+            background: linear-gradient(135deg, #fb923c, #ea580c) !important;
+            color: #fff !important;
+            border: none !important;
+        }
+
+        #tablaClientes tbody td button.btn-red {
+            background: linear-gradient(135deg, #f87171, #dc2626) !important;
+            color: #fff !important;
+            border: none !important;
+        }
+
+        /* ═══════════════════════════════════
+           INVOICE CARD
+        ═══════════════════════════════════ */
+        .invoice-outer {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .invoice-header {
+            background: linear-gradient(135deg, var(--navy), #1a3f7a);
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .invoice-header span {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #e0ecff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .inv-num {
+            font-size: 14px !important;
+            color: #fff !important;
+        }
+
+        .invoice-band {
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #1e6fd9, #60a5fa);
+        }
+
+        /* Cliente info grid */
+        .invoice-client {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .client-field {
+            padding: 8px 14px;
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            font-size: 12.5px;
+            display: flex;
+            gap: 6px;
+            align-items: baseline;
+        }
+
+        .client-field:nth-child(even) {
+            border-right: none;
+        }
+
+        .client-field:nth-last-child(-n+2) {
+            border-bottom: none;
+        }
+
+        .client-lbl {
+            color: var(--muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .client-val {
+            color: var(--text);
+            font-weight: 500;
+            min-height: 14px;
+        }
+
+        /* Buscar cliente button row */
+        .invoice-client-actions {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface2);
+        }
+
+        /* Detail table */
+        .invoice-table-wrap {
+            overflow-x: auto;
+        }
+
+        .invoice-outer table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+
+        .invoice-outer table thead th {
+            background: var(--surface2);
+            color: var(--muted);
+            font-size: 10.5px;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            padding: 9px 13px;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .invoice-outer table thead th:last-child {
+            border-right: none;
+        }
+
+        .invoice-outer table tbody td {
+            color: var(--text);
+            padding: 9px 13px;
+            border-bottom: 1px solid #edf2f8;
+            border-right: 1px solid #edf2f8;
+        }
+
+        .invoice-outer table tbody td:last-child {
+            border-right: none;
+        }
+
+        .invoice-outer table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        #detalleFactura tr:hover {
+            background: var(--accent-lt);
+        }
+
+        /* Totals */
+        .invoice-totals {
+            background: var(--surface2);
+            border-top: 1px solid var(--border);
+            padding: 13px 18px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 18px;
+            padding: 3px 0;
+            font-size: 13px;
+        }
+
+        .total-label {
+            color: var(--muted);
+            font-weight: 500;
+            min-width: 65px;
+            text-align: right;
+        }
+
+        .total-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--text);
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .total-row.grand {
+            border-top: 2px solid var(--border);
+            margin-top: 8px;
+            padding-top: 10px;
+        }
+
+        .total-row.grand .total-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .total-row.grand .total-value {
+            font-size: 18px;
+            color: var(--accent-dk);
+            background: var(--accent-lt);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(30, 111, 217, .25);
+        }
+
+        /* Controls footer */
+        .invoice-controls {
+            padding: 13px 18px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .iva-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-right: auto;
+        }
+
+        .iva-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        select {
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(30, 111, 217, .12);
+        }
+
+        .btn-generar {
+            background: linear-gradient(135deg, #1e6fd9, #1554a8);
+            color: #fff;
+            font-weight: 700;
+            padding: 9px 18px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 8px rgba(30, 111, 217, .28);
+            transition: all .17s ease;
+        }
+
+        .btn-generar:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(30, 111, 217, .38);
+        }
+
+        /* ═══════════════════════════════════
+           MODALS — base
+        ═══════════════════════════════════ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 60, .55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            width: 100%;
+            box-shadow: var(--shadow-md);
+            animation: mIn .22s ease;
+            overflow: hidden;
+        }
+
+        @keyframes mIn {
+            from {
+                opacity: 0;
+                transform: scale(.94) translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .modal-head {
+            background: linear-gradient(135deg, var(--navy), #1a3f7a);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-head span {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, .12);
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, .25);
+        }
+
+        .modal-band {
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #1e6fd9, #60a5fa);
+        }
+
+        .modal-body {
+            padding: 16px 18px;
+        }
+
+        .modal-foot {
+            padding: 12px 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        /* modal search */
+        .modal-search-wrap {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .modal-search-wrap::before {
+            content: '🔍';
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .modal-search-wrap input {
+            padding-left: 34px;
+        }
+
+        /* modal table */
+        .modal-tbl-wrap {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .modal-tbl-wrap::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .modal-tbl-wrap::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .modal-tbl-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .modal-tbl-wrap thead th {
+            background: var(--navy);
+            color: #c8daf0;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 9px 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+        }
+
+        .modal-tbl-wrap tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background .13s;
+        }
+
+        .modal-tbl-wrap tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .modal-tbl-wrap tbody tr:hover {
+            background: var(--accent-lt);
+            cursor: pointer;
+        }
+
+        .modal-tbl-wrap tbody td {
+            padding: 9px 12px;
+        }
+
+        /* ═══════════════════════════════════
+           MODAL CLIENTE  (max-w 520)
+        ═══════════════════════════════════ */
+        #modalCliente .modal-card {
+            max-width: 520px;
+        }
+
+        /* ═══════════════════════════════════
+           MODAL PRODUCTO  (max-w 480)
+        ═══════════════════════════════════ */
+        #modalProducto .modal-card {
+            max-width: 480px;
+        }
+
+        .cantidad-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .cantidad-row label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .cantidad-row input {
+            max-width: 90px;
+        }
+
+        .selected-prod-info {
+            background: var(--accent-lt);
+            border: 1px solid rgba(30, 111, 217, .2);
+            border-radius: var(--radius-sm);
+            padding: 9px 12px;
+            font-size: 12.5px;
+            color: var(--accent-dk);
+            margin-top: 10px;
+            display: none;
+        }
+
+        .selected-prod-info strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        /* ═══════════════════════════════════
+           MODAL HISTORIAL  (max-w 540)
+        ═══════════════════════════════════ */
+        #modalHistorial .modal-card {
+            max-width: 560px;
+        }
+
+        /* ═══════════════════════════════════
+           MODAL VER FACTURA  (max-w 600)
+        ═══════════════════════════════════ */
+        #modalVerFactura .modal-card {
+            max-width: 600px;
+        }
+
+        /* ═══════════════════════════════════
+   MODALES CRUD CLIENTES  (max-w 480)
+═══════════════════════════════════ */
+        #modalNuevoCliente .modal-card,
+        #modalEditarCliente .modal-card {
+            max-width: 480px;
+        }
+
+        #modalNuevoCliente .form-grid,
+        #modalEditarCliente .form-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 10px;
+            padding: 16px 18px;
+        }
+
+        #modalNuevoCliente .form-grid input,
+        #modalEditarCliente .form-grid input {
+            padding: 9px 12px !important;
+            background: #f1f5f9 !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f2540 !important;
+            font-size: 13px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        #modalNuevoCliente .form-grid input:nth-child(3),
+        #modalNuevoCliente .form-grid input:nth-child(4),
+        #modalNuevoCliente .form-grid input:nth-child(5),
+        #modalEditarCliente .form-grid input:nth-child(3),
+        #modalEditarCliente .form-grid input:nth-child(4),
+        #modalEditarCliente .form-grid input:nth-child(5) {
+            grid-column: span 2 !important;
+        }
+
+        .vf-header {
+            background: linear-gradient(135deg, var(--navy), #1a3f7a);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vf-header span {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #e0ecff;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .vf-num {
+            font-size: 14px !important;
+            color: #fff !important;
+        }
+
+        .vf-band {
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #1e6fd9, #60a5fa);
+        }
+
+        .vf-client {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vf-field {
+            padding: 12px 16px;
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            font-size: 12.5px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .vf-field:nth-child(even) {
+            border-right: none;
+        }
+
+        .vf-field:nth-last-child(-n+2) {
+            border-bottom: none;
+        }
+
+        .vf-lbl {
+            color: var(--muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .vf-val {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .vf-table-wrap {
+            overflow-x: auto;
+        }
+
+        #vfTablaDetalle {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+
+        #vfTablaDetalle thead th {
+            background: var(--navy);
+            color: #c8daf0;
+            font-size: 10.5px;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid rgba(255, 255, 255, .15);
+            font-weight: 700;
+            text-align: left;
+        }
+
+        #vfTablaDetalle thead th:last-child {
+            border-right: none;
+        }
+
+        #vfTablaDetalle tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        #vfTablaDetalle tbody td:last-child {
+            border-right: none;
+        }
+
+        #vfTablaDetalle tbody tr:hover {
+            background: var(--accent-lt);
+        }
+
+        #vfTablaDetalle tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .vf-totals {
+            background: var(--surface2);
+            border-top: 1px solid var(--border);
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* ═══════════════════════════════════
+           MISC
+        ═══════════════════════════════════ */
+        .empty-td {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════ TOP BAR ═══════════════ -->
+    <nav class="topbar">
+        <div class="topbar-icon">🛒</div>
+        <h1>Punto de Venta</h1>
+        <div class="topbar-actions">
+            <button class="btn-historial" onclick="abrirHistorial()">📋 Historial de Facturas</button>
+            <span class="topbar-date" id="fechaTop"></span>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ LAYOUT PRINCIPAL ═══════════════ -->
+    <div class="layout">
+
+        <!--  COLUMNA IZQUIERDA -->
+        <div class="left-column">
+
+            <!-- ── PANEL CLIENTES ── -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon icon-prod">👤</div>
+                    <h2>Clientes</h2>
+                </div>
+
+                <div class="panel-body">
+
+                    <!-- 🔍 BUSCADOR PRO -->
+                    <div style="display:flex; gap:8px; margin-bottom:14px;">
+
+                        <select id="tipoBusquedaCliente" style="max-width:140px;">
+                            <option value="id">ID</option>
+                            <option value="nombre">Nombre</option>
+                            <option value="apellido">Apellido</option>
+                            <option value="telefono">Teléfono</option>
+                            <option value="direccion">Dirección</option>
+                            <option value="correo">Correo</option>
+                        </select>
+
+                        <div class="search-wrap" style="flex:1;">
+                            <input type="text" id="buscarClienteMain" placeholder="Buscar cliente...">
+                        </div>
+
+                        <button class="btn btn-primary btn-sm" onclick="abrirModalNuevoCliente()">Nuevo</button>
+
+                    </div>
+
+                    <!-- 📋 TABLA COMPLETA -->
+                    <div class="table-wrap">
+                        <table id="tablaClientes">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Apellido</th>
+                                    <th>Teléfono</th>
+                                    <th>Dirección</th>
+                                    <th>Correo</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaClientesMain">
+                                <tr>
+                                    <td class="empty-td" colspan="7">Sin datos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ── PANEL PRODUCTOS ── -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon icon-prod">📦</div>
+                    <h2>Productos</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="search-row">
+                        <div class="search-wrap">
+                            <input type="text" id="buscar" placeholder="Buscar producto...">
+                        </div>
+                        <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+                        <button class="btn btn-ghost" onclick="abrirModalProducto()">🔎 Modal</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table id="tablaProductos">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Cantidad</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── PANEL FACTURA ── -->
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-icon icon-fact">🧾</div>
+                <h2>Factura</h2>
+            </div>
+            <div class="panel-body">
+                <div class="invoice-outer" id="facturaPDF">
+
+                    <!-- Header -->
+                    <div class="invoice-header">
+                        <span class="inv-num">Factura #<span id="numFactura">1001</span></span>
+                        <span id="fechaFactura"></span>
+                    </div>
+                    <div class="invoice-band"></div>
+
+                    <!-- Datos cliente -->
+                    <div class="invoice-client">
+                        <div class="client-field">
+                            <span class="client-lbl">ID</span>
+                            <span class="client-val" id="clienteId"></span>
+                        </div>
+                        <div class="client-field">
+                            <span class="client-lbl">Teléfono</span>
+                            <span class="client-val" id="clienteTelefono"></span>
+                        </div>
+                        <div class="client-field">
+                            <span class="client-lbl">Nombre</span>
+                            <span class="client-val" id="clienteNombre"></span>
+                        </div>
+                        <div class="client-field">
+                            <span class="client-lbl">Dirección</span>
+                            <span class="client-val" id="clienteDireccion"></span>
+                        </div>
+                        <div class="client-field">
+                            <span class="client-lbl">Apellido</span>
+                            <span class="client-val" id="clienteApellido"></span>
+                        </div>
+                        <div class="client-field">
+                            <span class="client-lbl">Correo</span>
+                            <span class="client-val" id="clienteCorreo"></span>
+                        </div>
+                    </div>
+
+                    <!-- Detalle productos -->
+                    <div class="invoice-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Precio</th>
+                                    <th>Cantidad</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detalleFactura">
+                                <tr>
+                                    <td class="empty-td" colspan="5">Sin productos agregados</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Totales -->
+                    <div class="invoice-totals">
+                        <div class="total-row">
+                            <span class="total-label">Subtotal</span>
+                            <span class="total-value" id="sub">$0</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="total-label">IVA</span>
+                            <span class="total-value" id="ivaTotal">$0</span>
+                        </div>
+                        <div class="total-row grand">
+                            <span class="total-label">Total</span>
+                            <span class="total-value" id="totalFinal">$0</span>
+                        </div>
+                    </div>
+
+                    <!-- Controles -->
+                    <div class="invoice-controls">
+                        <div class="iva-wrap">
+                            <span class="iva-lbl">IVA:</span>
+                            <select id="iva">
+                                <option value="8">8%</option>
+                                <option value="10">10%</option>
+                                <option value="12">12%</option>
+                                <option value="15">15%</option>
+                            </select>
+                        </div>
+                        <button class="btn-generar" id="btnGenerar">✓ Generar Factura</button>
+                        <button class="btn btn-ghost btn-sm" id="btnPDF" style="font-size:12px">⬇ PDF</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /layout -->
+
+
+    <!-- ========================= -->
+    <!-- MODALES -->
+    <!-- ========================= -->
+
+    <!-- ═══════════════════════════════════════════
+            MODAL — BUSCAR CLIENTE
+    ═══════════════════════════════════════════ -->
+    <div id="modalCliente" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span>👤 Buscar Cliente</span>
+                <button class="modal-close" onclick="cerrarModal('modalCliente')">✕</button>
+            </div>
+            <div class="modal-band"></div>
+
+            <div class="modal-body">
+                <div class="modal-search-wrap">
+                    <input type="text" id="buscarCliente" placeholder="Buscar por nombre o ID...">
+                </div>
+
+                <div class="modal-tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Teléfono</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultadoClientes">
+                            <tr>
+                                <td class="empty-td" colspan="4">Ingrese un término para buscar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn btn-ghost btn-sm" onclick="cerrarModal('modalCliente')">Cerrar</button>
+                <button class="btn btn-primary btn-sm" id="btnBuscarCliente">🔍 Buscar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     MODAL — BUSCAR PRODUCTO (con cantidad)
+═══════════════════════════════════════════ -->
+    <div id="modalProducto" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span>📦 Buscar Producto</span>
+                <button class="modal-close" onclick="cerrarModal('modalProducto')">✕</button>
+            </div>
+            <div class="modal-band"></div>
+            <div class="modal-body">
+                <div class="modal-search-wrap">
+                    <input type="text" id="filtroProductoModal" placeholder="Buscar producto...">
+                </div>
+                <div class="modal-tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultadoProductosModal">
+                            <tr>
+                                <td class="empty-td" colspan="4">Ingrese un término para buscar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Producto seleccionado + cantidad -->
+                <div id="productoSeleccionadoInfo" class="selected-prod-info">
+                    <strong id="pSelNombre"></strong>
+                    <span id="pSelPrecio"></span>
+                </div>
+                <div class="cantidad-row">
+                    <label>Cantidad:</label>
+                    <input type="number" id="cantidadModal" value="1" min="1" max="9999">
+                    <button class="btn btn-green btn-sm" onclick="agregarDesdeModal()">+ Agregar</button>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-ghost btn-sm" onclick="cerrarModal('modalProducto')">Cerrar</button>
+                <button class="btn btn-primary btn-sm" onclick="buscarProductosModal()">🔍 Buscar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════
+     MODAL — HISTORIAL DE FACTURAS
+═══════════════════════════════════════════ -->
+    <div id="modalHistorial" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span>📋 Historial de Facturas</span>
+                <button class="modal-close" onclick="cerrarModal('modalHistorial')">✕</button>
+            </div>
+            <div class="modal-band"></div>
+            <div class="modal-body">
+
+                <div style="display:flex; gap:8px; margin-bottom:12px;">
+                    <select id="tipoBusquedaHistorial" style="max-width:140px;">
+                        <option value="id">ID</option>
+                        <option value="nombre">Nombre</option>
+                    </select>
+                    <div class="modal-search-wrap" style="flex:1;">
+                        <input type="text" id="filtroHistorial" placeholder="Buscar...">
+                    </div>
+
+                </div>
+                <div class="modal-tbl-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaFacturas">
+                            <tr>
+                                <td class="empty-td" colspan="5">Cargando facturas...</td>
+                            </tr>
+                        </tbody>
+                        <tfoot></tfoot> <!-- ← agregar esto -->
+                    </table>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-ghost btn-sm" onclick="cerrarModal('modalHistorial')">Cerrar</button>
+                <button class="btn btn-primary btn-sm" onclick="buscarFacturasHistorial()">🔍 Buscar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     MODAL — VER FACTURA (detalle)
+═══════════════════════════════════════════ -->
+    <div id="modalVerFactura" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span>🧾 Detalle de Factura</span>
+                <button class="modal-close" onclick="cerrarModal('modalVerFactura')">✕</button>
+            </div>
+            <div class="modal-band"></div>
+            <div class="modal-body" id="facturaHistorialPDF" style="padding:0">
+
+                <div class="vf-header">
+                    <span class="vf-num">Factura #<span id="vfNum"></span></span>
+                    <span id="vfFecha"></span>
+                </div>
+                <div class="vf-band"></div>
+
+                <div class="vf-client">
+                    <div class="vf-field" style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+                        <span class="vf-lbl">ID</span>
+                        <span class="vf-val" id="vfClienteId"></span>
+                    </div>
+                    <div class="vf-field" style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+                        <span class="vf-lbl">Teléfono</span>
+                        <span class="vf-val" id="vfTelefono"></span>
+                    </div>
+                    <div class="vf-field" style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+                        <span class="vf-lbl">Nombre</span>
+                        <span class="vf-val" id="vfNombre"></span>
+                    </div>
+                    <div class="vf-field" style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+                        <span class="vf-lbl">Dirección</span>
+                        <span class="vf-val" id="vfDireccion"></span>
+                    </div>
+                    <div class="vf-field" style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+                        <span class="vf-lbl">Apellido</span>
+                        <span class="vf-val" id="vfApellido"></span>
+                    </div>
+                    <div class="vf-field" style="padding:12px 16px; display:flex; flex-direction:column; gap:4px;">
+                        <span class="vf-lbl">Correo</span>
+                        <span class="vf-val" id="vfCorreo"></span>
+                    </div>
+                </div>
+
+                <div class="vf-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="padding:12px 14px;">ID</th>
+                                <th style="padding:12px 14px;">Nombre</th>
+                                <th style="padding:12px 14px;">Precio</th>
+                                <th style="padding:12px 14px;">Cantidad</th>
+                                <th style="padding:12px 14px;">Precio×Ud.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vfTablaDetalle">
+                            <tr>
+                                <td class="empty-td" colspan="5">Sin detalle</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="vf-totals">
+                    <div class="total-row">
+                        <span class="total-label">Subtotal</span>
+                        <span class="total-value" id="vfSub">$0</span>
+                    </div>
+                    <div class="total-row" style="align-items:center;">
+                        <span class="total-label" style="display:flex;align-items:center;gap:8px;">
+                            IVA
+                            <span id="vfIvaBadge" style="background:#e8f0fb;color:#185fa5;font-size:11px;
+                                   font-weight:700;padding:2px 9px;border-radius:20px;
+                                   border:1px solid rgba(30,111,217,.25);">
+                            </span>
+                        </span>
+                        <span class="total-value" id="vfIva">$0</span>
+                    </div>
+                    <div class="total-row grand">
+                        <span class="total-label">Total</span>
+                        <span class="total-value" id="vfTotal">$0</span>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-ghost btn-sm" onclick="cerrarModal('modalVerFactura')">Cerrar</button>
+                <button class="btn btn-primary btn-sm" onclick="mostrarPDFHistorial()">⬇ PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalNuevoCliente" class="modal-overlay">
+        <div class="modal-card">
+
+            <div class="modal-head">
+                <span>Nuevo Cliente</span>
+                <button class="modal-close" onclick="cerrarModal('modalNuevoCliente')">✕</button>
+            </div>
+
+            <div class="form-grid">
+                <input type="text" id="nuevoNombre" placeholder="Nombre">
+                <input type="text" id="nuevoApellido" placeholder="Apellido">
+                <input type="text" id="nuevoTelefono" placeholder="Teléfono" maxlength="10">
+                <input type="text" id="nuevoDireccion" placeholder="Dirección">
+                <input type="text" id="nuevoCorreo" placeholder="Correo">
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn btn-primary" onclick="crearCliente()">Guardar</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div id="modalEditarCliente" class="modal-overlay">
+        <div class="modal-card">
+
+            <div class="modal-head">
+                <span>Editar Cliente</span>
+                <button class="modal-close" onclick="cerrarModal('modalEditarCliente')">✕</button>
+            </div>
+
+            <div class="form-grid">
+                <input type="text" id="editNombre" placeholder="Nombre">
+                <input type="text" id="editApellido" placeholder="Apellido">
+                <input type="text" id="editTelefono" placeholder="Teléfono" maxlength="10">
+                <input type="text" id="editDireccion" placeholder="Dirección">
+                <input type="text" id="editCorreo" placeholder="Correo">
+            </div>
+
+            <div class="modal-foot">
+                <button class="btn btn-primary" onclick="guardarEdicionCliente()">Guardar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════ SCRIPTS ═══════════════ -->
+    <script>
+        /* ── Fecha dinámica ── */
+        const hoy = new Date();
+        const fmt = d => d.toLocaleDateString('es-EC', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        document.getElementById('fechaTop').textContent = fmt(hoy);
+        document.getElementById('fechaFactura').textContent = 'Fecha: ' + fmt(hoy);
+
+        /* ── Helpers de modal ── */
+        function abrirModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+        function cerrarModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+        // Cerrar al click en fondo
+        document.querySelectorAll('.modal-overlay').forEach(m => {
+            m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+        });
+
+        /* ── Producto seleccionado en modal ── */
+        let productoSeleccionado = null;
+
+        function seleccionarProductoModal(p) {
+            productoSeleccionado = p;
+            document.getElementById('productoSeleccionadoInfo').style.display = 'block';
+            document.getElementById('pSelNombre').textContent = p.nombre;
+            document.getElementById('pSelPrecio').textContent = `Precio: $${p.precio}  |  Stock: ${p.stock}`;
+            document.getElementById('cantidadModal').value = 1;
+            // resaltar fila seleccionada
+            document.querySelectorAll('#resultadoProductosModal tr').forEach(tr => tr.style.background = '');
+            event.currentTarget.closest('tr').style.background = 'var(--accent-lt)';
+        }
+
+        function agregarDesdeModal() {
+            if (!productoSeleccionado) {
+                alert('Seleccione un producto');
+                return;
+            }
+
+            const cant = parseInt(document.getElementById('cantidadModal').value) || 1;
+
+            // VALIDAR Y AGREGAR DE UNA
+            const ok = agregarProductoModel(productoSeleccionado, cant);
+
+            if (ok) {
+                renderFactura(); // refresca tabla
+                cerrarModal('modalProducto');
+                productoSeleccionado = null;
+                document.getElementById('productoSeleccionadoInfo').style.display = 'none';
+            }
+        }
+
+        /* ── Abrir modal producto ── */
+        async function abrirModalProducto() {
+            abrirModal('modalProducto');
+            document.getElementById('filtroProductoModal').value = '';
+            document.getElementById('resultadoProductosModal').innerHTML =
+                '<tr><td class="empty-td" colspan="4">Ingrese un término para buscar</td></tr>';
+            productoSeleccionado = null;
+            document.getElementById('productoSeleccionadoInfo').style.display = 'none';
+        }
+
+        async function buscarProductosModal() {
+            const filtro = document.getElementById('filtroProductoModal').value;
+            const lista = await buscarProductos(filtro);
+            const tbody = document.getElementById('resultadoProductosModal');
+            tbody.innerHTML = '';
+            if (!lista.length) {
+                tbody.innerHTML = '<tr><td class="empty-td" colspan="4">Sin resultados</td></tr>';
+                return;
+            }
+            lista.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${p.id}</td><td>${p.nombre}</td><td>$${p.precio}</td><td>${p.stock}</td>`;
+                tr.onclick = (e) => seleccionarProductoModal(p);
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* ── Modal cliente ── */
+        async function abrirModalCliente() {
+            abrirModal('modalCliente');
+            document.getElementById('filtroCliente').value = '';
+            document.getElementById('resultadoClientes').innerHTML =
+                '<tr><td class="empty-td" colspan="4">Ingrese un término para buscar</td></tr>';
+        }
+
+        function pintarClientesModal(lista) {
+            const tbody = document.getElementById('resultadoClientes');
+            tbody.innerHTML = '';
+
+            if (!lista.length) {
+                tbody.innerHTML = '<tr><td class="empty-td" colspan="4">Sin resultados</td></tr>';
+                return;
+            }
+
+            lista.forEach(c => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+            <td>${c.id}</td>
+            <td>${c.nombre}</td>
+            <td>${c.apellido}</td>
+            <td>${c.telefono}</td>
+        `;
+                tr.onclick = () => seleccionarCliente(c);
+                tbody.appendChild(tr);
+            });
+        }
+
+
+        function seleccionarCliente(c) {
+            document.getElementById('clienteId').textContent = c.id ?? '';
+            document.getElementById('clienteNombre').textContent = c.nombre ?? '';
+            document.getElementById('clienteApellido').textContent = c.apellido ?? '';
+            document.getElementById('clienteTelefono').textContent = c.telefono ?? '';
+            document.getElementById('clienteDireccion').textContent = c.direccion ?? '';
+            document.getElementById('clienteCorreo').textContent = c.correo ?? '';
+            cerrarModal('modalCliente');
+        }
+
+        /* ── Historial de facturas ── */
+        async function abrirHistorial() {
+            abrirModal('modalHistorial');
+            await cargarHistorial();
+        }
+
+        async function cargarHistorial() {
+            const lista = await getFacturas();   // función en apiService
+            pintarHistorial(lista);
+        }
+
+        async function buscarFacturasHistorial() {
+            const filtro = document.getElementById('filtroHistorial').value.trim();
+            const tipo = document.getElementById('tipoBusquedaHistorial').value;
+
+            if (!filtro) {
+                await cargarHistorial();
+                return;
+            }
+
+            let lista = await getFacturas(); // trae todas
+
+            // FILTRADO LOCAL 
+            lista = lista.filter(f => {
+
+                if (tipo === "id") {
+                    return String(f.id).includes(filtro);
+                }
+
+                if (tipo === "nombre") {
+                    return (f.clienteNombre ?? '').toLowerCase().includes(filtro.toLowerCase());
+                }
+
+                if (tipo === "apellido") {
+                    return (f.clienteApellido ?? '').toLowerCase().includes(filtro.toLowerCase());
+                }
+
+                return true;
+            });
+
+            pintarHistorial(lista);
+        }
+
+        function pintarHistorial(lista) {
+            const tbody = document.getElementById('listaFacturas');
+            tbody.innerHTML = '';
+
+            if (!lista || !lista.length) {
+                tbody.innerHTML = '<tr><td class="empty-td" colspan="5">Sin facturas registradas</td></tr>';
+            } else {
+                lista.forEach(f => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                <td><strong>#${f.id}</strong></td>
+                <td>${f.clienteNombre ?? f.clienteId}</td>
+                <td style="font-family:'JetBrains Mono',monospace">$${parseFloat(f.total).toFixed(2)}</td>
+                <td>${f.fecha ?? ''}</td>
+                <td>
+                    <button onclick="verFactura(${f.id})"
+                        style="padding:4px 9px;font-size:11px;font-weight:600;
+                               background:var(--accent-lt);color:var(--accent-dk);
+                               border:1px solid rgba(30,111,217,.25);border-radius:5px;
+                               cursor:pointer;font-family:'Outfit',sans-serif">Ver</button>
+                </td>`;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            const tfoot = tbody.closest('table').tFoot;
+            if (tfoot) {
+                tfoot.innerHTML = `
+            <tr>
+                <td style="background:var(--navy);padding:9px 12px;">
+                    <span style="color:#fff;font-size:13px;font-weight:700;">1</span>
+                </td>
+                <td style="background:var(--navy);padding:9px 12px;">
+                    <span style="color:#fff;font-size:13px;font-weight:700;">2</span>
+                </td>
+                <td style="background:var(--navy);padding:9px 12px;">
+                    <span style="color:#fff;font-size:13px;font-weight:700;">3</span>
+                </td>
+                <td style="background:var(--navy);padding:9px 12px;">
+                    <span style="color:#fff;font-size:13px;font-weight:700;">4</span>
+                </td>
+                <td style="background:var(--navy);padding:9px 12px;"></td>
+            </tr>`;
+            }
+        }
+
+        // Ver factura detalle 
+        window.verFactura = async function (id) {
+            const f = await getFacturaById(id);
+            if (!f) return;
+
+            document.getElementById('vfNum').textContent = f.id;
+            document.getElementById('vfFecha').textContent = 'Fecha: ' + (f.fecha ?? '');
+            document.getElementById('vfClienteId').textContent = f.cliente?.id ?? '';
+            document.getElementById('vfNombre').textContent = f.cliente?.nombre ?? '';
+            document.getElementById('vfApellido').textContent = f.cliente?.apellido ?? '';
+            document.getElementById('vfTelefono').textContent = f.cliente?.telefono ?? '';
+            document.getElementById('vfDireccion').textContent = f.cliente?.direccion ?? '';
+            document.getElementById('vfCorreo').textContent = f.cliente?.correo ?? '';
+
+            const tbody = document.getElementById('vfTablaDetalle');
+            tbody.innerHTML = '';
+            let subtotal = 0;
+            (f.detalle ?? []).forEach(d => {
+                const tot = d.precio * d.cantidad;
+                subtotal += tot;
+                tbody.innerHTML += `
+            <tr>
+                <td>${d.productoId}</td>
+                <td>${d.nombre ?? ''}</td>
+                <td>$${d.precio}</td>
+                <td>${d.cantidad}</td>
+                <td style="font-family:'JetBrains Mono',monospace">$${tot.toFixed(2)}</td>
+            </tr>`;
+            });
+
+            const ivaPorc = f.iva ?? 0;
+            const ivaVal = subtotal * ivaPorc / 100;
+
+            document.getElementById('vfIvaBadge').textContent = ivaPorc + '%';
+            document.getElementById('vfSub').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('vfIva').textContent = '$' + ivaVal.toFixed(2);
+            document.getElementById('vfTotal').textContent = '$' + (subtotal + ivaVal).toFixed(2);
+
+            cerrarModal('modalHistorial');
+            abrirModal('modalVerFactura');
+        }
+
+        // GENERAR PDF DE LA FACTURA HISTORIAL
+        async function mostrarPDFHistorial() {
+            const { jsPDF } = window.jspdf;
+
+            const elemento = document.getElementById("facturaHistorialPDF");
+
+            const canvas = await html2canvas(elemento, {
+                scale: 2
+            });
+
+            const imgData = canvas.toDataURL("image/png");
+
+            const pdf = new jsPDF('p', 'mm', 'a4');
+
+            const imgWidth = 210;
+            const pageHeight = 297;
+
+            const imgHeight = canvas.height * imgWidth / canvas.width;
+
+            let heightLeft = imgHeight;
+            let position = 0;
+
+            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+
+            while (heightLeft > 0) {
+                position = heightLeft - imgHeight;
+                pdf.addPage();
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+            }
+
+            pdf.save("factura_historial.pdf");
+        }
+
+        // GENERAR PDF DE LA FACTURA ACTUAL
+        document.getElementById("btnPDF").addEventListener("click", generarPDFFactura);
+
+        async function generarPDFFactura() {
+            const { jsPDF } = window.jspdf;
+
+            const elemento = document.getElementById("facturaPDF");
+
+            const canvas = await html2canvas(elemento, {
+                scale: 2
+            });
+
+            const imgData = canvas.toDataURL("image/png");
+
+            const pdf = new jsPDF('p', 'mm', 'a4');
+
+            const imgWidth = 210;
+            const pageHeight = 297;
+
+            const imgHeight = canvas.height * imgWidth / canvas.width;
+
+            let heightLeft = imgHeight;
+            let position = 0;
+
+            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+
+            while (heightLeft > 0) {
+                position = heightLeft - imgHeight;
+                pdf.addPage();
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+            }
+
+            pdf.save("factura_actual.pdf");
+        }
+
+
+        // ==========
+        // CLIENTES 
+        // ==========
+        // ── Restricciones en tiempo real ──
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Solo letras en nombre y apellido
+            ['nuevoNombre', 'nuevoApellido', 'editNombre', 'editApellido', 'nuevoDireccion', 'editDireccion'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('keypress', function (e) {
+                    const char = String.fromCharCode(e.charCode);
+                    if (!/[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/.test(char)) e.preventDefault();
+                });
+                el.addEventListener('input', function () {
+                    this.value = this.value
+                        .replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '')
+                        .toUpperCase();
+                });
+            });
+
+            // Solo números en teléfono, máximo 10
+            ['nuevoTelefono', 'editTelefono'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('keypress', function (e) {
+                    const char = String.fromCharCode(e.charCode);
+                    if (!/[0-9]/.test(char)) e.preventDefault();
+                    if (this.value.length >= 10) e.preventDefault();
+                });
+                el.addEventListener('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+                });
+            });
+
+        });
+
+        // Función para cargar clientes (similar a cargarProductos)
+        async function cargarClientes() {
+            try {
+                const filtro = document.getElementById("buscarCliente").value;
+                const clientes = await buscarClientes(filtro);
+
+                const tbody = document.getElementById("resultadoClientes");
+
+                if (!tbody) {
+                    console.error("No se encontró el elemento resultadoClientes");
+                    return;
+                }
+
+                tbody.innerHTML = "";
+
+                if (!clientes.length) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:18px;color:#94a3b8;font-size:12px">Sin resultados</td></tr>`;
+                    return;
+                }
+
+                clientes.forEach(c => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                <td>${c.id || ''}</td>
+                <td>${c.nombre || ''}</td>
+                <td>${c.apellido || ''}</td>
+                <td>${c.telefono || ''}</td>
+            `;
+                    tr.onclick = () => seleccionarCliente(c);
+                    tr.style.cursor = "pointer";
+                    tbody.appendChild(tr);
+                });
+
+            } catch (err) {
+                console.error("Error cargando clientes:", err.message);
+                const tbody = document.getElementById("resultadoClientes");
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:18px;color:#ef4444;font-size:12px">Error al cargar clientes</td></tr>`;
+                }
+            }
+        }
+
+
+        // Mejorar la función seleccionarCliente existente
+        const seleccionarClienteOriginal = seleccionarCliente;
+        window.seleccionarCliente = function (c) {
+            // Limpiar campos
+            document.getElementById('clienteId').textContent = c.id ?? '';
+            document.getElementById('clienteNombre').textContent = c.nombre ?? '';
+            document.getElementById('clienteApellido').textContent = c.apellido ?? '';
+            document.getElementById('clienteTelefono').textContent = c.telefono ?? '';
+            document.getElementById('clienteDireccion').textContent = c.direccion ?? '';
+            document.getElementById('clienteCorreo').textContent = c.correo ?? '';
+
+            // Cerrar modal
+            cerrarModal('modalCliente');
+
+            // Opcional: Mostrar mensaje de éxito
+            console.log(`Cliente seleccionado: ${c.nombre} ${c.apellido}`);
+        };
+
+
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Tus scripts originales — sin modificar -->
+    <script src="../scripts/services/apiService.js"></script>
+    <script src="../scripts/models/facturaModel.js"></script>
+    <script src="../scripts/utils/validator.js"></script>
+    <script src="../scripts/controllers/facturaController.js"></script>
+
+    <script>
+
+        // =======================
+        // CRUD CLIENTES
+        // =======================
+
+        // ABRIR MODAL NUEVO
+        function abrirModalNuevoCliente() {
+            abrirModal("modalNuevoCliente");
+        }
+
+        function marcarError(id) {
+
+            // limpiar errores anteriores
+            document.querySelectorAll("input").forEach(i => {
+                i.classList.remove("input-error");
+            });
+
+            const campo = document.getElementById(id);
+
+            if (campo) {
+                campo.classList.add("input-error");
+                campo.focus();
+            }
+        }
+
+        function validarCliente(nombre, apellido, telefono, direccion, correo) {
+
+            const soloLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
+            const soloNumeros = /^\d{10}$/;
+            const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // NOMBRE
+            if (!nombre || !soloLetras.test(nombre)) {
+
+                alert('Nombre: solo letras, sin números ni símbolos.');
+
+                if (document.getElementById("nuevoNombre"))
+                    marcarError("nuevoNombre");
+
+                if (document.getElementById("editNombre"))
+                    marcarError("editNombre");
+
+                return false;
+            }
+
+            // APELLIDO
+            if (!apellido || !soloLetras.test(apellido)) {
+
+                alert('Apellido: solo letras, sin números ni símbolos.');
+
+                if (document.getElementById("nuevoApellido"))
+                    marcarError("nuevoApellido");
+
+                if (document.getElementById("editApellido"))
+                    marcarError("editApellido");
+
+                return false;
+            }
+
+            // TELEFONO
+            if (!telefono || !soloNumeros.test(telefono)) {
+
+                alert('Teléfono: debe tener exactamente 10 dígitos numéricos.');
+
+                if (document.getElementById("nuevoTelefono"))
+                    marcarError("nuevoTelefono");
+
+                if (document.getElementById("editTelefono"))
+                    marcarError("editTelefono");
+
+                return false;
+            }
+
+            // DIRECCION
+            if (!direccion) {
+
+                alert('Dirección: campo obligatorio.');
+
+                if (document.getElementById("nuevoDireccion"))
+                    marcarError("nuevoDireccion");
+
+                if (document.getElementById("editDireccion"))
+                    marcarError("editDireccion");
+
+                return false;
+            }
+
+            // CORREO
+            if (!correo || !correoValido.test(correo)) {
+
+                alert('Correo: debe tener formato válido (ejemplo@dominio.com).');
+
+                if (document.getElementById("nuevoCorreo"))
+                    marcarError("nuevoCorreo");
+
+                if (document.getElementById("editCorreo"))
+                    marcarError("editCorreo");
+
+                return false;
+            }
+
+            return true;
+        }
+
+        async function crearCliente() {
+            const nombre = document.getElementById("nuevoNombre").value.trim();
+            const apellido = document.getElementById("nuevoApellido").value.trim();
+            const telefono = document.getElementById("nuevoTelefono").value.trim();
+            const direccion = document.getElementById("nuevoDireccion").value.trim();
+            const correo = document.getElementById("nuevoCorreo").value.trim();
+
+            if (!validarCliente(nombre, apellido, telefono, direccion, correo)) return;
+
+            try {
+                await guardarCliente({
+                    nombre: nombre.toUpperCase(),
+                    apellido: apellido.toUpperCase(),
+                    telefono,
+                    direccion: direccion.toUpperCase(),
+                    correo: correo.toLowerCase()
+                });
+                cerrarModal("modalNuevoCliente");
+                cargarClientesMain();
+            } catch (e) {
+                console.error(e);
+                alert(e.message);
+            }
+        }
+
+        function editarCliente(c) {
+            clienteEditando = c;
+
+            document.getElementById("editNombre").value = c.nombre;
+            document.getElementById("editApellido").value = c.apellido;
+            document.getElementById("editTelefono").value = c.telefono;
+            document.getElementById("editDireccion").value = c.direccion;
+            document.getElementById("editCorreo").value = c.correo;
+
+            abrirModal("modalEditarCliente");
+        }
+
+        async function guardarEdicionCliente() {
+            const nombre = document.getElementById("editNombre").value.trim();
+            const apellido = document.getElementById("editApellido").value.trim();
+            const telefono = document.getElementById("editTelefono").value.trim();
+            const direccion = document.getElementById("editDireccion").value.trim();
+            const correo = document.getElementById("editCorreo").value.trim();
+
+            if (!validarCliente(nombre, apellido, telefono, direccion, correo)) return;
+
+            await actualizarCliente({
+                id: clienteEditando.id,
+                nombre: nombre.toUpperCase(),
+                apellido: apellido.toUpperCase(),
+                telefono,
+                direccion: direccion.toUpperCase(),
+                correo: correo.toLowerCase()
+            });
+            cerrarModal("modalEditarCliente");
+            cargarClientes();
+        } cargarClientes();
+
+
+        // ELIMINAR
+        async function eliminarCliente(id) {
+            if (!confirm("¿Eliminar cliente?")) return;
+
+            await borrarCliente(id);
+            cargarClientes();
+        }
+
+    </script>
+
+</body>
+
+</html>
